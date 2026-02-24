@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+    <head>
+        <meta charset="UTF-8">
+        <title>FleckFlix02</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="icon" type="image/png" href="imagem/Logo-02.jpg">
+        <!--CSS interno-->
+        <style>
+            /*variáveis globais de CSS*/
+            :root{
+                --cor-primaria:#e50914;
+                --cor-fundo:#141414;
+                --cor-texto:#fff;
+            }
+            /*estilo do corpo da página*/
+            body{
+                background-color: var(--cor-fundo);
+                color: var(--cor-texto);
+                font-family: Arial, Helvetica, sans-serif;
+                margin: 0;
+                overflow-x: hidden;/*evita a barra de rolagem horizontal*/
+            }
+            /*HEADER deixar fixo com logo e navegação*/
+            header{
+                padding: 15px 50px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                position: fixed;
+                width: 100%;
+                z-index: 100;
+                background: rgba(0, 0, 0, 0.8);
+                box-sizing: border-box;
+            }
+            .logo{
+                color: var(--cor-primaria);
+                font-size: 24px;
+                font-weight: bold;
+                text-decoration: none;
+            }
+            .banner_principal{
+                height: 70vh;
+                background: linear-gradient(to top,var(--cor-fundo),transparent),url('https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?w=1400');
+                background-size: cover;
+                display: flex;
+                align-items: center;
+                padding: 0 50px;
+            }
+            .linha_titulo{
+                padding:20px 50px 0;
+                font-size: 1.2rem;
+                color: #e5e5e5;
+            }
+            .linha_card{
+                position: relative;
+                min-width: 240px;
+                aspect-ratio: 16/9;
+                background-color: #333;
+                border-radius: 4px;
+                transition: transform 0.4s ease;
+                cursor: pointer;
+                background-size: cover;
+                background-position: center;
+                overflow: hidden;
+            }
+            /*efeito ao passar a ponteira do mouse*/
+            .linha_card:hover{
+                transform: scale(1.2);/*aumenta 20%*/
+                z-index: 10;
+            }
+            .linha_filmes_02{
+                display: flex;
+                gap: 10px;
+                overflow-x: auto;/*permite rolagem horizontal*/
+                padding: 40px 50px;
+                scrollbar-width: none;
+            }
+            .card_inf{
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                padding: 15px;
+                background: linear-gradient(transparent,rgba(0,0,0,0.9));
+                opacity: 0;/*invisível por padrão*/
+                transition:opacity 0.3s ease;
+                transform:translateY(10px);/*leve deslocamento baixo*/
+                transition: all 0.3s ease;
+            }
+            /*mostrar as informações*/
+            .linha_card:hover .card_inf{
+                opacity:1;/*aparece no hover*/
+                transform:translateY(0);/*sobe para posição original*/
+            }
+            .card_inf span{
+                font-size: 0.9rem;
+                font-weight: bold;
+                display: block;
+            }
+            .card_inf small{
+                color: #46d369;
+                font-weight: bold;
+            }
+            
+                 /*variáveis globais de CSS*/
+            :root{
+                --cor-primaria:#e50914;
+                --cor-fundo:#141414;
+                --cor-texto:#fff;
+            }
+       
+            /*HEADER deixar fixo com logo e navegação*/
+            header{
+                padding: 15px 50px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                position: fixed;
+                width: 100%;
+                z-index: 100;
+                background: rgba(0, 0, 0, 0.8);
+                box-sizing: border-box;
+            }
+            .logo{
+                color: var(--cor-primaria);
+                font-size: 24px;
+                font-weight: bold;
+                text-decoration: none;
+            }
+            .banner_principal{
+                height: 70vh;
+                background: linear-gradient(to top,var(--cor-fundo),transparent),url('https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?w=1400');
+                background-size: cover;
+                display: flex;
+                align-items: center;
+                padding: 0 50px;
+            }
+            .linha_titulo{
+                padding:20px 50px 0;
+                font-size: 1.2rem;
+                color: #e5e5e5;
+            }
+            .linha_card{
+                position: relative;
+                min-width: 240px;
+                aspect-ratio: 16/9;
+                background-color: #333;
+                border-radius: 4px;
+                transition: transform 0.4s ease;
+                cursor: pointer;
+                background-size: cover;
+                background-position: center;
+                overflow: hidden;
+            }
+            /*efeito ao passar a ponteira do mouse*/
+            .linha_card:hover{
+                transform: scale(1.2);/*aumenta 20%*/
+                z-index: 10;
+            }
+            .linha_filmes{
+                display: flex;
+                gap: 10px;
+                overflow-x: auto;/*permite rolagem horizontal*/
+                padding: 40px 50px;
+                scrollbar-width: none;
+            }
+            .card_inf{
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                padding: 15px;
+                background: linear-gradient(transparent,rgba(0,0,0,0.9));
+                opacity: 0;/*invisível por padrão*/
+                transition:opacity 0.3s ease;
+                transform:translateY(10px);/*leve deslocamento baixo*/
+                transition: all 0.3s ease;
+            }
+            /*mostrar as informações*/
+            .linha_card:hover .card_inf{
+                opacity:1;/*aparece no hover*/
+                transform:translateY(0);/*sobe para posição original*/
+            }
+            .card_inf span{
+                font-size: 0.9rem;
+                font-weight: bold;
+                display: block;
+            }
+            .card_inf small{
+                color: #46d369;
+                font-weight: bold;
+            }
+
+              /*variáveis globais de CSS*/
+            :root{
+                --cor-primaria:#e50914;
+                --cor-fundo:#141414;
+                --cor-texto:#fff;
+            }
+            /*estilo do corpo da página*/
+            body{
+                background-color: var(--cor-fundo);
+                color: var(--cor-texto);
+                font-family: Arial, Helvetica, sans-serif;
+                margin: 0;
+                overflow-x: hidden;/*evita a barra de rolagem horizontal*/
+            }
+            /*HEADER deixar fixo com logo e navegação*/
+            header{
+                padding: 15px 50px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                position: fixed;
+                width: 100%;
+                z-index: 100;
+                background: rgba(0, 0, 0, 0.8);
+                box-sizing: border-box;
+            }
+            .logo{
+                color: var(--cor-primaria);
+                font-size: 24px;
+                font-weight: bold;
+                text-decoration: none;
+            }
+            .banner_principal{
+                height: 70vh;
+                background: linear-gradient(to top,var(--cor-fundo),transparent),url('https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?w=1400');
+                background-size: cover;
+                display: flex;
+                align-items: center;
+                padding: 0 50px;
+            }
+            .linha_titulo{
+                padding:20px 50px 0;
+                font-size: 1.2rem;
+                color: #e5e5e5;
+            }
+            .linha_card{
+                position: relative;
+                min-width: 240px;
+                aspect-ratio: 16/9;
+                background-color: #333;
+                border-radius: 4px;
+                transition: transform 0.4s ease;
+                cursor: pointer;
+                background-size: cover;
+                background-position: center;
+                overflow: hidden;
+            }
+            /*efeito ao passar a ponteira do mouse*/
+            .linha_card:hover{
+                transform: scale(1.2);/*aumenta 20%*/
+                z-index: 10;
+            }
+            .linha_filmes{
+                display: flex;
+                gap: 10px;
+                overflow-x: auto;/*permite rolagem horizontal*/
+                padding: 40px 50px;
+                scrollbar-width: none;
+            }
+            .card_inf{
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                padding: 15px;
+                background: linear-gradient(transparent,rgba(0,0,0,0.9));
+                opacity: 0;/*invisível por padrão*/
+                transition:opacity 0.3s ease;
+                transform:translateY(10px);/*leve deslocamento baixo*/
+                transition: all 0.3s ease;
+            }
+            /*mostrar as informações*/
+            .linha_card:hover .card_inf{
+                opacity:1;/*aparece no hover*/
+                transform:translateY(0);/*sobe para posição original*/
+            }
+            .card_inf span{
+                font-size: 0.9rem;
+                font-weight: bold;
+                display: block;
+            }
+            .card_inf small{
+                color: #46d369;
+                font-weight: bold;
+            }
+             
+            /*variáveis globais de CSS*/
+            :root{
+                --cor-primaria:#e50914;
+                --cor-fundo:#141414;
+                --cor-texto:#fff;
+            }
+            /*estilo do corpo da página*/
+            body{
+                background-color: var(--cor-fundo);
+                color: var(--cor-texto);
+                font-family: Arial, Helvetica, sans-serif;
+                margin: 0;
+                overflow-x: hidden;/*evita a barra de rolagem horizontal*/
+            }
+            /*HEADER deixar fixo com logo e navegação*/
+            header{
+                padding: 15px 50px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                position: fixed;
+                width: 100%;
+                z-index: 100;
+                background: rgba(0, 0, 0, 0.8);
+                box-sizing: border-box;
+            }
+            .logo{
+                color: var(--cor-primaria);
+                font-size: 24px;
+                font-weight: bold;
+                text-decoration: none;
+            }
+            .banner_principal{
+                height: 70vh;
+                background: linear-gradient(to top,var(--cor-fundo),transparent),url('https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?w=1400');
+                background-size: cover;
+                display: flex;
+                align-items: center;
+                padding: 0 50px;
+            }
+            .linha_titulo{
+                padding:20px 50px 0;
+                font-size: 1.2rem;
+                color: #e5e5e5;
+            }
+            .linha_card{
+                position: relative;
+                min-width: 240px;
+                aspect-ratio: 16/9;
+                background-color: #333;
+                border-radius: 4px;
+                transition: transform 0.4s ease;
+                cursor: pointer;
+                background-size: cover;
+                background-position: center;
+                overflow: hidden;
+            }
+            /*efeito ao passar a ponteira do mouse*/
+            .linha_card:hover{
+                transform: scale(1.2);/*aumenta 20%*/
+                z-index: 10;
+            }
+            .linha_filmes_02{
+                display: flex;
+                gap: 10px;
+                overflow-x: auto;/*permite rolagem horizontal*/
+                padding: 40px 50px;
+                scrollbar-width: none;
+            }
+            .card_inf{
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                padding: 15px;
+                background: linear-gradient(transparent,rgba(0,0,0,0.9));
+                opacity: 0;/*invisível por padrão*/
+                transition:opacity 0.3s ease;
+                transform:translateY(10px);/*leve deslocamento baixo*/
+                transition: all 0.3s ease;
+            }
+            /*mostrar as informações*/
+            .linha_card:hover .card_inf{
+                opacity:1;/*aparece no hover*/
+                transform:translateY(0);/*sobe para posição original*/
+            }
+            .card_inf span{
+                font-size: 0.9rem;
+                font-weight: bold;
+                display: block;
+            }
+            .card_inf small{
+                color: #46d369;
+                font-weight: bold;
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <a href="#" class="logo">FLECKFLIX</a>
+        </header>
+        <!--Seção principal com banner em destaque-->
+        <section class="banner_principal">
+            <div>
+                <h1 style="font-size: 3rem;">Interestelar</h1>
+                <p style="max-width: 500px;">O futuro da Terra está repleto de desastres. Um ex-piloto da Nasa é recrutado para uma missão vital.</p>
+            </div>
+        </section>
+        <!--Título para seção de filmes-->
+        <div class="linha_titulo">Adicionados recentemente</div>
+        <!--Container horizontal com cards de filmes-->
+        <div class="linha_filmes">
+            <!--card do filme 01-->
+            <div class="linha_card" style="background-image: url('https://picsum.photos/id/10/400/225');">
+                <div class="card_inf">
+                    <span>Aventura na Montanha</span>
+                    <small>98% relevante</small>
+                </div>
+            </div>
+            <!--card do filme 02-->
+            <div class="linha_card" style="background-image: url('https://wp.plural.jor.br/wp-content/uploads/2022/12/racionais.jpg');">
+                <div class="card_inf">
+                    <span>Racionais MC</span>
+                    <small>99% relevante</small>
+                </div>
+            </div>
+            <!--card do filme 03-->
+            <div class="linha_card" style="background-image: url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTPHzLWrEHOdJ8y9RYwSglx24j2iVZaKBb2kg&s);">
+                <div class="card_inf">
+                    <span>O pequeno principe</span>
+                    <small>88% relevante</small>
+                </div>
+            </div>
+            <!--card do filme 04-->
+            <div class="linha_card" style="background-image: url(https://t2.tudocdn.net/607604?w=1920);">
+                <div class="card_inf">
+                    <span>FreeFire</span>
+                    <small>92% relevante</small>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>
